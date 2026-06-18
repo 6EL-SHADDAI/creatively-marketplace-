@@ -16,13 +16,7 @@ npm run dev
 
 ---
 
-## AI Features (Hugging Face)
 
-Get a free API key at **https://huggingface.co/settings/tokens**, then add it to `.env.local`:
-
-```env
-HF_API_KEY=your_huggingface_api_key_here
-```
 
 ### What the AI does
 | Feature | Where | Model |
@@ -104,39 +98,4 @@ src/
 
 All colours live in `globals.css` as CSS custom properties and mirrored in `tailwind.config.ts`. No raw hex strings in components.
 
----
 
-## Connect to Supabase
-
-1. Create a free project at [supabase.com](https://supabase.com)
-2. Add to `.env.local`:
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-   ```
-3. `npm install @supabase/supabase-js`
-4. Replace `src/lib/data.ts` exports with Supabase queries
-5. Replace Context providers with Supabase real-time subscriptions
-
-### Suggested tables
-```sql
-users (id, email, role, name, location, discipline, bio, day_rate, instagram, avatar_url)
-jobs (id, brand_id, title, category, location, date, rate, duration, description, requirements, usage_rights, skills[], is_paid, is_remote, applicant_count, closing_at, urgency_level)
-applications (id, job_id, user_id, status, applied_at)
-saved_jobs (id, user_id, job_id)
-conversations (id, creative_id, brand_id, job_id)
-messages (id, conversation_id, sender_id, text, created_at)
-```
-
----
-
-## Deploy to Vercel (free)
-
-```bash
-# 1. Push to GitHub
-# 2. Connect repo at vercel.com/new
-# 3. Add env vars (HF_API_KEY, Supabase keys) in Vercel dashboard
-# 4. Deploy — auto-deploys on every push
-```
-
-Built in South Africa 🇿🇦
